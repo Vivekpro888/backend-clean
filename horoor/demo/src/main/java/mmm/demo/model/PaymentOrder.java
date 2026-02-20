@@ -1,0 +1,28 @@
+package mmm.demo.model;
+
+import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+import mmm.demo.domain.PaymentMethod;
+import mmm.demo.domain.PaymentOrderStatus;
+
+@Entity
+@AllArgsConstructor
+@NoArgsConstructor
+@Data
+public class PaymentOrder {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    private Long id;
+
+    private Long amount;
+
+    private PaymentOrderStatus status = PaymentOrderStatus.PENDING;
+
+    private PaymentMethod paymentMethod;
+
+    @ManyToOne
+    private User user;
+}
